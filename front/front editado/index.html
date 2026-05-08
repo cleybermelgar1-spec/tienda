@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect Joy — Panel de Gestión</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo-wrap">
+      <img src="logo.jpg" alt="Connect Joy" class="brand-logo-img">
+    </div>
+    <div class="brand-text-wrap">
+      <div class="brand-name">Connect Joy</div>
+      <div class="brand-sub">Panel de Gestión</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Principal</div>
+    <div class="nav-item active" onclick="showTab('clientes')">
+      <span class="nav-icon"><i class="fas fa-users"></i></span>
+      Clientes
+    </div>
+    <div class="nav-item" onclick="showTab('productos')">
+      <span class="nav-icon"><i class="fas fa-box"></i></span>
+      Productos
+    </div>
+    <div class="nav-label">Operaciones</div>
+    <div class="nav-item" onclick="showTab('ordenes')">
+      <span class="nav-icon"><i class="fas fa-shopping-cart"></i></span>
+      Órdenes
+    </div>
+    <div class="nav-item" onclick="showTab('detalle')">
+      <span class="nav-icon"><i class="fas fa-receipt"></i></span>
+      Detalle Orden
+    </div>
+    <div class="nav-label">Almacén &amp; Finanzas</div>
+    <div class="nav-item" onclick="showTab('inventario')">
+      <span class="nav-icon"><i class="fas fa-warehouse"></i></span>
+      Inventario
+    </div>
+    <div class="nav-item" onclick="showTab('pagos')">
+      <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
+      Pagos
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">Connect Joy &nbsp;·&nbsp; 2025</div>
+</aside>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-title" id="page-title">Clientes</span>
+    <div class="topbar-right">
+      <button class="btn-new" id="btn-new-main" onclick="openModal('cliente')">
+        <i class="fas fa-plus"></i> Nuevo Cliente
+      </button>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <!-- ── CLIENTES ── -->
+    <div id="clientes-tab" class="tab-content active">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Clientes</div>
+          <div class="stat-val" id="stat-clientes">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-users"></i></span>
+          <span class="card-header-title">Registro de Clientes</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="clientes-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTOS ── -->
+    <div id="productos-tab" class="tab-content">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Productos</div>
+          <div class="stat-val" id="stat-productos">—</div>
+        </div>
+      </div>
+      <div id="productos-catalogo" class="catalogo-container"></div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-box-open"></i></span>
+          <span class="card-header-title">Catálogo de Productos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Descripción</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="productos-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ÓRDENES ── -->
+    <div id="ordenes-tab" class="tab-content">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Órdenes</div>
+          <div class="stat-val" id="stat-ordenes">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-shopping-cart"></i></span>
+          <span class="card-header-title">Órdenes de Compra</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th># Orden</th><th># Cliente</th><th>Fecha</th><th>Estado</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="ordenes-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DETALLE ORDEN ── -->
+    <div id="detalle-tab" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-receipt"></i></span>
+          <span class="card-header-title">Detalle de Órdenes</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th># Detalle</th><th># Orden</th><th>Producto</th><th>Cantidad</th><th>Subtotal</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="detalle-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── INVENTARIO ── -->
+    <div id="inventario-tab" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-warehouse"></i></span>
+          <span class="card-header-title">Control de Inventario</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th># Producto</th><th>Stock Actual</th><th>Stock Mínimo</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="inventario-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PAGOS ── -->
+    <div id="pagos-tab" class="tab-content">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Pagos</div>
+          <div class="stat-val" id="stat-pagos">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon"><i class="fas fa-credit-card"></i></span>
+          <span class="card-header-title">Registro de Pagos</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th># Pago</th><th># Orden</th><th>Monto</th><th>Fecha</th><th>Método</th><th class="th-actions">Acciones</th></tr></thead>
+            <tbody id="pagos-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-body -->
+</main>
+
+<!-- ══════════════ MODALES ══════════════ -->
+
+<!-- Cliente -->
+<div id="cliente-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Registrar Cliente</h3>
+      <button class="modal-close" onclick="closeModal('cliente')">&times;</button>
+    </div>
+    <form id="cliente-form">
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">Nombre completo *</label>
+          <input id="cli_nombre" placeholder="Ej. María López" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Correo electrónico *</label>
+          <input id="cli_correo" type="email" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Teléfono</label>
+          <input id="cli_telefono" placeholder="+52 555 000 0000">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Dirección</label>
+          <input id="cli_direccion" placeholder="Calle, ciudad, país">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('cliente')">Cancelar</button>
+        <button type="submit" class="btn-save">Guardar Cliente</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Producto — con subida de imagen desde dispositivo O por URL -->
+<div id="producto-modal" class="modal">
+  <div class="modal-box modal-box-wide">
+    <div class="modal-head">
+      <h3>Registrar Producto</h3>
+      <button class="modal-close" onclick="closeModal('producto')">&times;</button>
+    </div>
+    <form id="producto-form">
+      <div class="modal-body">
+
+        <!-- Zona de imagen -->
+        <div class="field-group">
+          <label class="field-label">Imagen del Producto</label>
+          <div class="img-upload-area" id="img-upload-area" onclick="document.getElementById('prod_imagen_file').click()">
+            <img id="img-preview" src="" alt="" style="display:none">
+            <div class="img-upload-placeholder" id="img-placeholder">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Haz clic para subir una imagen</span>
+              <small>JPG, PNG, WEBP · máx. 5 MB</small>
+            </div>
+          </div>
+          <input id="prod_imagen_file" type="file" accept="image/*" style="display:none" onchange="previewImage(event)">
+        </div>
+
+        <!-- Separador "o" -->
+        <div class="or-divider"><span>o pega una URL</span></div>
+
+        <div class="field-group">
+          <label class="field-label">URL de imagen</label>
+          <input id="prod_imagen_url" placeholder="https://..." oninput="previewUrl(this.value)">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Nombre del producto *</label>
+          <input id="prod_nombre" placeholder="Ej. iPhone 15 Pro" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Categoría</label>
+          <input id="prod_categoria" placeholder="Electrónica, Accesorios, etc.">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Precio *</label>
+          <input id="prod_precio" type="number" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Descripción</label>
+          <input id="prod_descripcion" placeholder="Breve descripción del producto">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('producto')">Cancelar</button>
+        <button type="submit" class="btn-save">Guardar Producto</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Orden -->
+<div id="orden-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Nueva Orden</h3>
+      <button class="modal-close" onclick="closeModal('orden')">&times;</button>
+    </div>
+    <form id="orden-form">
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">ID Cliente *</label>
+          <input id="ord_id_cliente" type="number" min="1" placeholder="Número de cliente" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Estado</label>
+          <select id="ord_estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="pagada">Pagada</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('orden')">Cancelar</button>
+        <button type="submit" class="btn-save">Crear Orden</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Detalle Orden -->
+<div id="detalle-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Agregar Detalle</h3>
+      <button class="modal-close" onclick="closeModal('detalle')">&times;</button>
+    </div>
+    <form id="detalle-form">
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">ID Orden *</label>
+          <input id="det_id_orden" type="number" min="1" placeholder="Número de orden" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">ID Producto *</label>
+          <input id="det_id_producto" type="number" min="1" placeholder="Número de producto" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Cantidad *</label>
+          <input id="det_cantidad" type="number" min="1" placeholder="1" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Subtotal *</label>
+          <input id="det_subtotal" type="number" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('detalle')">Cancelar</button>
+        <button type="submit" class="btn-save">Guardar Detalle</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Inventario -->
+<div id="inventario-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Actualizar Inventario</h3>
+      <button class="modal-close" onclick="closeModal('inventario')">&times;</button>
+    </div>
+    <form id="inventario-form">
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">ID Producto *</label>
+          <input id="inv_id_producto" type="number" min="1" placeholder="Número de producto" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Stock Actual *</label>
+          <input id="inv_stock_actual" type="number" min="0" placeholder="0" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Stock Mínimo</label>
+          <input id="inv_stock_minimo" type="number" min="0" placeholder="0">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('inventario')">Cancelar</button>
+        <button type="submit" class="btn-save">Actualizar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Pago -->
+<div id="pago-modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Registrar Pago</h3>
+      <button class="modal-close" onclick="closeModal('pago')">&times;</button>
+    </div>
+    <form id="pago-form">
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label">ID Orden *</label>
+          <input id="pag_id_orden" type="number" min="1" placeholder="Número de orden" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Monto *</label>
+          <input id="pag_monto" type="number" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Método de pago</label>
+          <select id="pag_metodo">
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-cancel" onclick="closeModal('pago')">Cancelar</button>
+        <button type="submit" class="btn-save">Registrar Pago</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+
+  <!-- Modal confirmación eliminar -->
+  <div class="modal" id="confirm-delete-modal">
+    <div class="modal-box" style="max-width:420px">
+      <div class="modal-header">
+        <h2 class="modal-title"><i class="fas fa-exclamation-triangle" style="color:var(--error);margin-right:8px"></i>Confirmar eliminación</h2>
+      </div>
+      <div class="modal-body" style="padding:24px 28px">
+        <p id="confirm-delete-msg" style="color:var(--text-secondary);line-height:1.6;margin:0"></p>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:24px">
+          <button id="confirm-delete-cancel" class="btn btn-outline">Cancelar</button>
+          <button id="confirm-delete-ok" class="btn" style="background:var(--error);border-color:var(--error)">
+            <i class="fas fa-trash-alt"></i> Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
